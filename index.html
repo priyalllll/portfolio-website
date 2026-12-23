@@ -1,348 +1,746 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Priyal Rathore | Frontend Developer &amp; Computer Engineering Student</title>
-  <meta name="description" content="Portfolio of Priyal Rathore, a Computer Engineering student at SVKM's NMIMS Indore passionate about Frontend Development, UI/UX Design and Data Analytics." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyal Rathore — Computer Engineering &amp; Software Portfolio</title>
+  <meta name="description"
+    content="Portfolio of Priyal Rathore, final-year B.Tech Computer Engineering student at SVKM's NMIMS Indore (2023–2027). Projects in full-stack web development, AI-driven systems, data analytics, and SCIS 2026 published research." />
   <meta name="author" content="Priyal Rathore" />
-  <meta name="keywords" content="Priyal Rathore, Frontend Developer, Computer Engineering, NMIMS Indore, UI UX Design, Data Analytics, Web Developer Portfolio" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Priyal Rathore | Frontend Developer & Computer Engineering Student" />
-  <meta property="og:description" content="Frontend Developer & Computer Engineering student at SVKM's NMIMS Indore, building responsive web apps and data-driven solutions." />
+  <meta property="og:title" content="Priyal Rathore — Computer Engineering Portfolio" />
+  <meta property="og:description"
+    content="Final-year B.Tech Computer Engineering student building full-stack web applications, AI-driven systems, and data analytics solutions. SCIS 2026 research co-author." />
   <meta property="og:image" content="profile.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111827'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-weight='800' font-size='54' fill='%2338bdf8' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2309090f'/%3E%3Ctext x='50' y='67' font-family='Space+Grotesk,Arial,sans-serif' font-weight='700' font-size='52' fill='%233ecfff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
 
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <!-- FOUC Prevention -->
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('pr-theme'); } catch (_) {}
+      var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = stored || (sysDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('theme-loading-root');
+    })();
+  </script>
+
+  <!-- Typography: Space Grotesk · Inter · JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="tokens.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
+
 <body>
-
-  <!-- Cursor -->
-  <div class="cursor" id="cursor" aria-hidden="true"></div>
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-
-  <!-- Canvas Background -->
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- NAV -->
-  <nav class="nav" id="nav" aria-label="Primary">
-    <div class="nav-logo">PR<span class="dot">.</span></div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#work">Projects</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-cta"><a href="#contact">Hire Me</a></div>
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
-  </nav>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="nav-brand" aria-label="Priyal Rathore — Back to top">
+        PR<span class="nav-dot">.</span>
+      </a>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-tag reveal">Open to Frontend & Data Analyst roles ✦</div>
-    <h1 class="hero-title">
-      <span class="line reveal">Priyal</span>
-      <span class="line reveal gradient-text">Rathore</span>
-    </h1>
-    <p class="hero-role reveal">Computer Engineering Student</p>
-    <p class="hero-sub reveal">Passionate about building responsive web applications, intuitive user interfaces, and data-driven solutions through clean code, creativity, and continuous learning.</p>
-    <div class="hero-btns reveal">
-      <a href="#work" class="btn-primary">View Projects</a>
-      <a href="resume.pdf" class="btn-ghost" download>Download Resume</a>
-      <a href="#contact" class="btn-ghost">Contact Me →</a>
-    </div>
-    <div class="hero-scroll reveal">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-    <!-- Floating badges -->
-    <div class="float-badge badge-1 reveal">JavaScript ⚡</div>
-    <div class="float-badge badge-2 reveal">Python 🐍</div>
-    <div class="float-badge badge-3 reveal">Figma 🎨</div>
-  </section>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#credentials">Credentials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-  <!-- ABOUT -->
-  <section class="about section" id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-left">
-          <span class="section-tag reveal">About Me</span>
-          <h2 class="section-title reveal">Turning ideas into <span class="gradient-text">real products.</span></h2>
-          <p class="about-text reveal">I'm Priyal Rathore, a B.Tech Computer Engineering student at SVKM's NMIMS Indore with a strong interest in Frontend Development, UI/UX Design, and Data Analytics.</p>
-          <p class="about-text reveal">I enjoy creating responsive, user-friendly web applications that combine functionality with modern design principles. Alongside web development, I continuously explore Artificial Intelligence tools, problem-solving, and emerging technologies to strengthen my technical foundation.</p>
-          <p class="about-text reveal">I believe in continuous learning, teamwork, and building projects that solve real-world problems while delivering meaningful user experiences.</p>
-          <div class="stats reveal">
-            <div class="stat"><span class="stat-num" data-target="7">0</span><span>+</span><p>Projects</p></div>
-            <div class="stat"><span class="stat-num" data-target="10">0</span><span>+</span><p>Technologies</p></div>
-            <div class="stat"><span class="stat-num" data-target="5">0</span><span>+</span><p>Certifications</p></div>
-            <div class="stat"><span class="stat-num" data-target="2027" data-static="true">2027</span><span></span><p>Graduation</p></div>
+      <div class="nav-actions">
+        <a href="Priyal_Rathore_Resume.pdf" class="nav-resume" download="Priyal_Rathore_Resume.pdf">
+          Resume
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </a>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme"
+          aria-pressed="true" title="Toggle theme">
+          <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container">
+        <ul class="mobile-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#credentials">Credentials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="Priyal_Rathore_Resume.pdf" class="btn btn-primary mobile-resume" download="Priyal_Rathore_Resume.pdf">Download Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-meta">
+            <span class="status-dot" aria-hidden="true"></span>
+            Indore, India &nbsp;·&nbsp; B.Tech Computer Engineering &nbsp;·&nbsp; 2023–2027
+          </p>
+
+          <h1 class="hero-name">
+            Priyal<br />
+            <span class="hero-name-last">Rathore</span>
+          </h1>
+
+          <p class="hero-lead">
+            Final-year Computer Engineering student building full-stack web applications, AI-driven systems, and data
+            analytics solutions. Co-author of a research paper accepted at <strong>SCIS 2026</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="Priyal_Rathore_Resume.pdf" class="btn btn-secondary" download="Priyal_Rathore_Resume.pdf">Download Resume</a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/priyalllll" target="_blank" rel="noopener noreferrer">
+              GitHub
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/priyal-rathore-11516a295/" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+            <a href="mailto:priyalr0613@gmail.com">
+              Email
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
           </div>
         </div>
-        <div class="about-right reveal">
-          <div class="profile-wrapper">
-            <div class="profile-blob"></div>
-            <div class="profile-img">
-              <img src="profile.jpg" alt="Portrait of Priyal Rathore" loading="lazy" />
+
+        <figure class="hero-portrait">
+          <div class="portrait-frame">
+            <img src="profile.jpg" alt="Portrait of Priyal Rathore" />
+          </div>
+          <figcaption class="portrait-caption">
+            <span>SVKM's NMIMS, Indore</span>
+            <span>Class of 2027</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="container">
+        <dl class="hero-ledger">
+          <div>
+            <dt>Focus</dt>
+            <dd>Full-Stack · AI Systems · Data Analytics</dd>
+          </div>
+          <div>
+            <dt>Publication</dt>
+            <dd>SCIS 2026 — Accepted Paper</dd>
+          </div>
+          <div>
+            <dt>Graduation</dt>
+            <dd class="mono">2027</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ABOUT & EDUCATION -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 / About &amp; Education</span>
+          <h2 class="section-title">Engineering software, models, and clear data interfaces.</h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-prose reveal">
+            <p>
+              I am a final-year B.Tech Computer Engineering student at SVKM's NMIMS, School of Technology Management
+              &amp; Engineering, Indore, graduating in 2027.
+            </p>
+            <p>
+              My project work spans full-stack web development, AI-driven systems, and data analytics—using React,
+              JavaScript, Node.js, Python, SQL, PostgreSQL, and Power BI across both individual and collaborative
+              builds.
+            </p>
+            <p>
+              Alongside software development, I co-authored a research paper on continuous vulnerability prioritization
+              and performance-security trade-off optimization, accepted at the 3rd International Conference on
+              Sustainable Computing and Intelligent Systems (SCIS 2026).
+            </p>
+          </div>
+
+          <aside class="edu-ledger reveal" aria-label="Academic details">
+            <h3 class="ledger-heading">Education</h3>
+            <div class="ledger-entry">
+              <div class="ledger-top">
+                <p class="ledger-degree">B.Tech in Computer Engineering</p>
+                <span class="ledger-date">2023–2027</span>
+              </div>
+              <p class="ledger-inst">SVKM's NMIMS, School of Technology Management &amp; Engineering, Indore</p>
+              <dl class="ledger-meta">
+                <div>
+                  <dt>Status</dt>
+                  <dd>Final-year Student</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd>Indore, Madhya Pradesh, India</dd>
+                </div>
+              </dl>
             </div>
-            <div class="profile-card">
-              <span aria-hidden="true">🎓</span>
-              <div>
-                <strong>NMIMS Indore</strong>
-                <p>Class of 2027</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH SPOTLIGHT -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="research-panel glass reveal">
+          <div class="research-left">
+            <div class="research-kicker">
+              <span class="badge-mint">Accepted Research Paper</span>
+              <span class="mono research-venue">SCIS 2026</span>
+            </div>
+            <h2 class="research-title">
+              “Continuous Vulnerability Prioritization and Performance-Security Trade-Off Optimization for Modern Web
+              Applications”
+            </h2>
+            <p class="research-desc">
+              Co-authored from work on <strong>Perfynix AI</strong>, accepted at the 3rd International Conference on
+              Sustainable Computing and Intelligent Systems (SCIS 2026). The system evaluates vulnerabilities using
+              CVSS, EPSS, CISA KEV, and publication recency against CRSI-derived labels (Continuous Risk Score Index).
+            </p>
+            <div class="research-links">
+              <a href="https://github.com/PalRathore/Perfynix-AI" class="link-arrow" target="_blank"
+                rel="noopener noreferrer">
+                View Perfynix AI Repository
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <dl class="research-metrics">
+            <div>
+              <dt>CVE Records</dt>
+              <dd>139,784</dd>
+            </div>
+            <div>
+              <dt>Models Compared</dt>
+              <dd>6</dd>
+            </div>
+            <div>
+              <dt>LightGBM Accuracy</dt>
+              <dd>99.86%</dd>
+            </div>
+            <div>
+              <dt>Inference Time</dt>
+              <dd>~1.2 ms</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="eyebrow">02 / Selected Projects</span>
+            <h2 class="section-title">Work built across full-stack, AI, and analytics.</h2>
+          </div>
+          <a href="https://github.com/priyalllll" class="link-arrow section-head-link" target="_blank"
+            rel="noopener noreferrer">
+            All repositories on GitHub
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="project-list">
+
+          <!-- 01: Perfynix AI -->
+          <article class="project-row reveal">
+            <div class="project-content">
+              <div class="project-topline">
+                <span class="project-index">01</span>
+                <span class="project-date">Jul 2026 – Nov 2026</span>
+                <span class="project-context">Team of 3 · SCIS 2026</span>
+              </div>
+              <h3 class="project-title">Perfynix AI</h3>
+              <p class="project-subtitle">AI-Driven Vulnerability Prioritization &amp; Performance-Security Analysis</p>
+
+              <ul class="project-bullets">
+                <li>Developed the React dashboard for a three-member team project prioritizing vulnerabilities using CVSS, EPSS, CISA KEV, and publication recency across 139,784 CVE records.</li>
+                <li>Compared six classification models; LightGBM achieved 99.86% test accuracy with ~1.2 ms inference time against CRSI-derived labels (Continuous Risk Score Index).</li>
+                <li>Co-authored the research paper accepted at SCIS 2026.</li>
+              </ul>
+
+              <ul class="tag-row" aria-label="Tech stack">
+                <li class="tag">Python</li>
+                <li class="tag">LightGBM</li>
+                <li class="tag">Scikit-learn</li>
+                <li class="tag">FastAPI</li>
+                <li class="tag">React</li>
+                <li class="tag">PostgreSQL</li>
+              </ul>
+
+              <div class="project-actions">
+                <a href="https://github.com/PalRathore/Perfynix-AI" class="btn btn-outline" target="_blank"
+                  rel="noopener noreferrer">
+                  GitHub Repository
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </a>
               </div>
             </div>
-          </div>
+
+            <figure class="project-plate">
+              <div class="plate-media">
+                <img src="assets/perfynix-ai.jpg?v=3"
+                  alt="Screenshot of the Perfynix AI Security Dashboard showing Lighthouse performance, security headers, SSL/TLS status, and Composite Risk Score Index (CRSI)"
+                  loading="lazy" width="783" height="482" />
+              </div>
+              <figcaption class="plate-caption">
+                <div class="plate-caption-stats">
+                  <span><strong>139,784</strong> CVEs</span>
+                  <span aria-hidden="true">·</span>
+                  <span><strong>99.86%</strong> LightGBM acc.</span>
+                  <span aria-hidden="true">·</span>
+                  <span><strong>~1.2 ms</strong> inference</span>
+                </div>
+                <span class="plate-pill">SCIS 2026</span>
+              </figcaption>
+            </figure>
+          </article>
+
+          <!-- 02: DevTrack Pro -->
+          <article class="project-row project-row-reverse reveal">
+            <div class="project-content">
+              <div class="project-topline">
+                <span class="project-index">02</span>
+                <span class="project-date">Jun 2026 – Aug 2026</span>
+              </div>
+              <h3 class="project-title">DevTrack Pro</h3>
+              <p class="project-subtitle">Full-Stack Project &amp; Task Management Platform</p>
+
+              <ul class="project-bullets">
+                <li>Built a full-stack project management application featuring JWT authentication, protected API routes, and secure user registration and login.</li>
+                <li>Implemented interactive dashboards with Kanban boards, task tracking, and deadline management.</li>
+                <li>Designed REST APIs and PostgreSQL data models using Prisma ORM, with input validation through Zod.</li>
+              </ul>
+
+              <ul class="tag-row" aria-label="Tech stack">
+                <li class="tag">React</li>
+                <li class="tag">Node.js</li>
+                <li class="tag">Express.js</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag">Prisma ORM</li>
+                <li class="tag">JWT</li>
+                <li class="tag">Zod</li>
+                <li class="tag">Tailwind CSS</li>
+              </ul>
+
+              <div class="project-actions">
+                <a href="https://github.com/priyalllll/devtrack-pro" class="btn btn-outline" target="_blank"
+                  rel="noopener noreferrer">
+                  GitHub Repository
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <figure class="project-plate">
+              <div class="plate-media">
+                <img src="assets/devtrack-pro.jpg?v=4"
+                  alt="Screenshot of the DevTrack Pro dashboard showing project stats, productivity trend chart, quick actions, and upcoming deadlines"
+                  loading="lazy" width="785" height="377" />
+              </div>
+              <figcaption class="plate-caption">
+                <div class="plate-caption-stats">
+                  <span>REST API</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Kanban &amp; Deadlines</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Prisma + PostgreSQL</span>
+                </div>
+                <span class="plate-pill plate-pill-blue">JWT + Zod</span>
+              </figcaption>
+            </figure>
+          </article>
+
+          <!-- 03: Spotify Intelligence Studio -->
+          <article class="project-row reveal">
+            <div class="project-content">
+              <div class="project-topline">
+                <span class="project-index">03</span>
+                <span class="project-date">Aug 2026</span>
+              </div>
+              <h3 class="project-title">Spotify Intelligence Studio</h3>
+              <p class="project-subtitle">Music Analytics Platform</p>
+
+              <ul class="project-bullets">
+                <li>Created a music analytics application integrating the Spotify Web API to retrieve user-authorized music data.</li>
+                <li>Architected interactive dashboards to explore listening preferences, including top artists and tracks, with a PostgreSQL-based data layer.</li>
+              </ul>
+
+              <ul class="tag-row" aria-label="Tech stack">
+                <li class="tag">React</li>
+                <li class="tag">TypeScript</li>
+                <li class="tag">Tailwind CSS</li>
+                <li class="tag">Node.js</li>
+                <li class="tag">Express.js</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag">Prisma</li>
+              </ul>
+
+              <div class="project-actions">
+                <a href="https://github.com/priyalllll/Spotify-Intelligence-Studio" class="btn btn-outline"
+                  target="_blank" rel="noopener noreferrer">
+                  GitHub Repository
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <figure class="project-plate">
+              <div class="plate-media">
+                <img src="assets/spotify-studio.jpg?v=3"
+                  alt="Screenshot of the Spotify Intelligence Studio landing page with audio feature telemetry graph and listening time preview"
+                  loading="lazy" width="749" height="362" />
+              </div>
+              <figcaption class="plate-caption">
+                <div class="plate-caption-stats">
+                  <span>Top Artists &amp; Tracks</span>
+                  <span aria-hidden="true">·</span>
+                  <span>TypeScript</span>
+                  <span aria-hidden="true">·</span>
+                  <span>PostgreSQL</span>
+                </div>
+                <span class="plate-pill">Spotify API</span>
+              </figcaption>
+            </figure>
+          </article>
+
+          <!-- 04: Global Satellite Intelligence Platform -->
+          <article class="project-row project-row-reverse reveal">
+            <div class="project-content">
+              <div class="project-topline">
+                <span class="project-index">04</span>
+                <span class="project-date">Jul 2026</span>
+              </div>
+              <h3 class="project-title">Global Satellite Intelligence Platform</h3>
+              <p class="project-subtitle">End-to-End Data Analytics &amp; Power BI Dashboard</p>
+
+              <ul class="project-bullets">
+                <li>Cleaned and processed 7,553 satellite records using Python, Pandas, and NumPy to prepare data for analysis.</li>
+                <li>Modeled a PostgreSQL database, executed SQL-based analytical queries, and defined reusable SQL views.</li>
+                <li>Developed a four-page Power BI dashboard analyzing satellite launches, country-wise ownership, operators, orbit classifications, and mission distributions; identified the United States as the largest satellite owner.</li>
+              </ul>
+
+              <ul class="tag-row" aria-label="Tech stack">
+                <li class="tag">Python</li>
+                <li class="tag">Pandas</li>
+                <li class="tag">NumPy</li>
+                <li class="tag">SQL</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag">Power BI</li>
+              </ul>
+
+              <div class="project-actions">
+                <a href="https://github.com/priyalllll/Global-Satellite-Intelligence-Platform" class="btn btn-outline"
+                  target="_blank" rel="noopener noreferrer">
+                  GitHub Repository
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <figure class="project-plate">
+              <div class="plate-media">
+                <img src="assets/satellite-platform.jpg?v=3"
+                  alt="Dark-mode Power BI dashboard preview for the Global Satellite Intelligence Platform showing 7,553 satellites, world density map, launch growth, top operators, and orbit classifications"
+                  loading="lazy" width="1280" height="720" />
+              </div>
+              <figcaption class="plate-caption">
+                <div class="plate-caption-stats">
+                  <span><strong>7,553</strong> records</span>
+                  <span aria-hidden="true">·</span>
+                  <span>4-page Power BI</span>
+                  <span aria-hidden="true">·</span>
+                  <span>SQL Views</span>
+                </div>
+                <span class="plate-pill plate-pill-blue">Power BI</span>
+              </figcaption>
+            </figure>
+          </article>
+
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SKILLS -->
-  <section class="skills section" id="skills">
-    <div class="container">
-      <span class="section-tag reveal">Tech Stack</span>
-      <h2 class="section-title reveal">Tools I <span class="gradient-text">work with.</span></h2>
-      <div class="skills-grid">
-        <div class="skill-card reveal" data-delay="0">
-          <div class="skill-icon" aria-hidden="true">🖥️</div>
-          <h3>Frontend Development</h3>
-          <p>HTML5, CSS3, JavaScript, and building fully responsive, accessible web interfaces.</p>
-          <ul class="tag-list">
-            <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive Design</li>
-          </ul>
+    <!-- SKILLS -->
+    <section class="section skills-compact" id="skills">
+      <div class="container skills-layout">
+        <div class="skills-intro reveal">
+          <span class="eyebrow">03 / Skills</span>
+          <h2 class="section-title">Tech Stack.</h2>
         </div>
-        <div class="skill-card reveal" data-delay="100">
-          <div class="skill-icon" aria-hidden="true">🐍</div>
-          <h3>Programming</h3>
-          <p>Core programming languages used for problem-solving, coursework, and applications.</p>
-          <ul class="tag-list">
-            <li>Python</li><li>C++</li><li>SQL</li>
-          </ul>
-        </div>
-        <div class="skill-card reveal" data-delay="200">
-          <div class="skill-icon" aria-hidden="true">🗄️</div>
-          <h3>Database</h3>
-          <p>Designing schemas and writing queries for relational database systems.</p>
-          <ul class="tag-list">
-            <li>MySQL</li>
-          </ul>
-        </div>
-        <div class="skill-card reveal" data-delay="300">
-          <div class="skill-icon" aria-hidden="true">🛠️</div>
-          <h3>Tools & Design</h3>
-          <p>Version control, editors, and design tools used day-to-day in my workflow.</p>
-          <ul class="tag-list">
-            <li>Git</li><li>GitHub</li><li>VS Code</li><li>Power BI</li><li>Figma</li><li>Canva</li>
-          </ul>
-        </div>
-        <div class="skill-card reveal" data-delay="400">
-          <div class="skill-icon" aria-hidden="true">📚</div>
-          <h3>Core Subjects</h3>
-          <p>Foundational Computer Science coursework underpinning my engineering skills.</p>
-          <ul class="tag-list">
-            <li>Data Structures</li><li>Algorithms</li><li>DBMS</li><li>Operating Systems</li><li>Computer Networks</li><li>OOP</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- WORK -->
-  <section class="work section" id="work">
-    <div class="container">
-      <span class="section-tag reveal">Selected Work</span>
-      <h2 class="section-title reveal">Projects I've <span class="gradient-text">built.</span></h2>
-      <div class="projects-grid">
-
-        <div class="project-card featured reveal">
-          <div class="project-img">
-            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80" alt="Satellite orbiting earth data visualization concept" loading="lazy"/>
-          </div>
-          <div class="project-info">
-            <div class="project-tags"><span>Python</span><span>PostgreSQL</span><span>SQL</span><span>Power BI</span><span>Pandas</span><span>NumPy</span></div>
-            <h3>Global Satellite Intelligence Platform (GSIP)</h3>
-            <p>An end-to-end data analytics platform that transforms raw satellite data into actionable business insights. Built a complete analytics pipeline involving data cleaning, PostgreSQL database design, SQL-based analysis, and interactive Power BI dashboards to visualize satellite launches, orbit classifications, mission types, operator performance, and country-wise satellite distribution.</p>
-            <ul class="feature-list">
-              <li>Processed and analyzed 7,553+ satellite records</li>
-              <li>Designed a PostgreSQL relational database</li>
-              <li>Developed reusable SQL queries and views</li>
-              <li>Built a four-page interactive Power BI dashboard</li>
-              <li>Generated business insights through data storytelling</li>
+        <div class="skills-table reveal">
+          <div class="skill-row">
+            <h3 class="skill-cat">Languages</h3>
+            <ul class="skill-items">
+              <li>Python</li>
+              <li>JavaScript</li>
+              <li>SQL</li>
             </ul>
-            <div class="project-btns">
-              <a href="#" class="project-link">GitHub ↗</a>
-              <a href="#" class="project-link project-link-alt">Live Demo ↗</a>
-            </div>
           </div>
-        </div>
 
-        <div class="project-card featured reveal">
-          <div class="project-img">
-            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80" alt="Laptop displaying a project management dashboard interface" loading="lazy"/>
-          </div>
-          <div class="project-info">
-            <div class="project-tags"><span>React</span><span>Vite</span><span>Tailwind</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Prisma</span><span>JWT</span></div>
-            <h3>DevTrack Pro</h3>
-            <p>A full-stack SaaS project and task management platform that enables individuals and teams to organize projects, manage tasks, track deadlines, and collaborate efficiently. Built with a modern React frontend, Node.js backend, PostgreSQL database, JWT authentication, and Prisma ORM on a scalable deployment architecture.</p>
-            <ul class="feature-list">
-              <li>Secure JWT-based authentication</li>
-              <li>Project and task management</li>
-              <li>Team collaboration workflow</li>
-              <li>PostgreSQL database with Prisma ORM</li>
-              <li>Production-ready deployment via Vercel, Render &amp; Neon</li>
+          <div class="skill-row">
+            <h3 class="skill-cat">Web</h3>
+            <ul class="skill-items">
+              <li>React.js</li>
+              <li>Node.js</li>
+              <li>Express.js</li>
+              <li>Tailwind CSS</li>
+              <li>HTML5</li>
+              <li>CSS3</li>
             </ul>
-            <div class="project-btns">
-              <a href="#" class="project-link">GitHub ↗</a>
-              <a href="#" class="project-link project-link-alt">Live Demo ↗</a>
-            </div>
           </div>
-        </div>
 
-        <div class="project-card reveal">
-          <div class="project-img">
-            <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&q=80" alt="Doctor appointment booking web interface concept" loading="lazy"/>
+          <div class="skill-row">
+            <h3 class="skill-cat">Data &amp; AI</h3>
+            <ul class="skill-items">
+              <li>PostgreSQL</li>
+              <li>MySQL</li>
+              <li>LightGBM</li>
+              <li>Pandas</li>
+              <li>NumPy</li>
+              <li>Power BI</li>
+            </ul>
           </div>
-          <div class="project-info">
-            <div class="project-tags"><span>HTML</span><span>CSS</span><span>JS</span><span>Node.js</span><span>Express</span><span>MySQL</span></div>
-            <h3>Skinfluence — Doctor Appointment Website</h3>
-            <p>Designed and developed a responsive doctor appointment booking platform featuring secure authentication, appointment scheduling, and an enhanced user experience for patients.</p>
-            <div class="project-btns">
-              <a href="#" class="project-link">GitHub ↗</a>
-              <a href="#" class="project-link project-link-alt">Live Demo ↗</a>
-            </div>
-          </div>
-        </div>
 
-        <div class="project-card reveal">
-          <div class="project-img">
-            <img src="https://images.unsplash.com/photo-1622547748225-3fc4abd2cca0?w=800&q=80" alt="Digital token ordering kiosk concept" loading="lazy"/>
-          </div>
-          <div class="project-info">
-            <div class="project-tags"><span>Java</span><span>Android Studio</span><span>Firebase</span></div>
-            <h3>Caflo — Cafeteria Management App</h3>
-            <p>Developed a digital cafeteria management application that simplifies food ordering through a token-based system, reducing waiting time within a college cafeteria.</p>
-            <div class="project-btns">
-              <a href="#" class="project-link">GitHub ↗</a>
-              <a href="#" class="project-link project-link-alt">Live Demo ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal">
-          <div class="project-img">
-            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80" alt="Personal portfolio website design concept" loading="lazy"/>
-          </div>
-          <div class="project-info">
-            <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <h3>Personal Portfolio Website</h3>
-            <p>Designed and developed this modern personal portfolio showcasing projects, technical skills, certifications, achievements, and contact information.</p>
-            <div class="project-btns">
-              <a href="https://github.com/priyalllll" class="project-link">GitHub ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal">
-          <div class="project-img">
-            <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&q=80" alt="Network security lab environment concept" loading="lazy"/>
-          </div>
-          <div class="project-info">
-            <div class="project-tags"><span>VirtualBox</span><span>Kali Linux</span><span>Networking</span></div>
-            <h3>IP Spoofing Simulation</h3>
-            <p>Implemented an IP spoofing simulation using virtual machines to understand network vulnerabilities, packet manipulation, and cybersecurity attack techniques in a controlled lab environment.</p>
-            <div class="project-btns">
-              <a href="#" class="project-link">GitHub ↗</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section class="education section" id="education">
-    <div class="container">
-      <span class="section-tag reveal">Academics</span>
-      <h2 class="section-title reveal">Education &amp; <span class="gradient-text">Credentials.</span></h2>
-
-      <div class="edu-card reveal">
-        <div class="edu-icon" aria-hidden="true">🎓</div>
-        <div>
-          <h3>Bachelor of Technology, Computer Engineering</h3>
-          <p class="edu-sub">SVKM's NMIMS Indore &nbsp;·&nbsp; Expected Graduation 2027</p>
-        </div>
-      </div>
-
-      <div class="cert-ach-grid">
-        <div class="cert-block reveal">
-          <h3 class="block-title">Certifications</h3>
-          <ul class="check-list">
-            <li>Google AI Certification</li>
-            <li>Google Generative AI</li>
-            <li>NPTEL — Data Structures &amp; Algorithms</li>
-            <li>NPTEL — Database Management Systems</li>
-          </ul>
-        </div>
-        <div class="cert-block reveal">
-          <h3 class="block-title">Achievements</h3>
-          <ul class="check-list">
-            <li>Creative Core Member, Google Developer Club — NMIMS Indore</li>
-            <li>Participated in technical competitions &amp; hackathons</li>
-            <li>Community service volunteer</li>
-            <li>Built multiple real-world academic &amp; personal projects</li>
-          </ul>
-        </div>
-        <div class="cert-block reveal">
-          <h3 class="block-title">Areas of Interest</h3>
-          <div class="interest-pills">
-            <span>Frontend Development</span>
-            <span>UI/UX Design</span>
-            <span>Data Analytics</span>
-            <span>Artificial Intelligence</span>
-            <span>Cybersecurity</span>
+          <div class="skill-row">
+            <h3 class="skill-cat">Tools</h3>
+            <ul class="skill-items">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>Postman</li>
+              <li>FastAPI</li>
+              <li>Prisma</li>
+              <li>VS Code</li>
+            </ul>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section class="contact section" id="contact">
-    <div class="container">
-      <div class="contact-wrapper reveal">
-        <span class="section-tag">Get in Touch</span>
-        <h2 class="section-title">Let's build <span class="gradient-text">something great.</span></h2>
-        <p class="contact-sub">I'm currently looking for Frontend Developer and Data Analyst opportunities — feel free to reach out.</p>
-        <div class="contact-links">
-          <a href="mailto:priyalrathore3024@gmail.com" class="contact-pill">✉️ Personal Email</a>
-          <a href="mailto:priyal.rathore526@nmims.in" class="contact-pill">🎓 University Email</a>
-          <a href="https://github.com/priyalllll" class="contact-pill" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/priyal-rathore-11516a295" class="contact-pill" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="resume.pdf" class="contact-pill" download>Resume ↓</a>
+    <!-- CREDENTIALS & LEADERSHIP -->
+    <section class="section section-alt" id="credentials">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 / Credentials &amp; Leadership</span>
+          <h2 class="section-title">Training, competitions, and campus community work.</h2>
+        </div>
+
+        <div class="cred-layout">
+          <div class="cred-column reveal">
+            <h3 class="cred-heading">Certifications &amp; Training</h3>
+            <ul class="cred-list">
+              <li class="cred-item">
+                <div class="cred-item-top">
+                  <strong>AWS Academy Cloud Architecting</strong>
+                  <span class="cred-date">Sep 2026</span>
+                </div>
+                <p>Course Completion Badge &nbsp;·&nbsp; AWS Academy</p>
+              </li>
+              <li class="cred-item">
+                <div class="cred-item-top">
+                  <strong>Managing Projects with AI</strong>
+                  <span class="cred-date">Sep 2026</span>
+                </div>
+                <p>AI CERTs via Coursera</p>
+              </li>
+              <li class="cred-item">
+                <div class="cred-item-top">
+                  <strong>Google Cloud Computing Foundations &amp; Generative AI</strong>
+                  <span class="cred-date">Jul 2026</span>
+                </div>
+                <p>Google Cloud Study Jam &nbsp;·&nbsp; GDSC NMIMS Indore</p>
+              </li>
+              <li class="cred-item">
+                <div class="cred-item-top">
+                  <strong>The Complete Full-Stack Web Development Bootcamp</strong>
+                  <span class="cred-date">Jul 2026</span>
+                </div>
+                <p>Udemy &nbsp;·&nbsp; 62 hours</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="cred-column reveal">
+            <h3 class="cred-heading">Achievements &amp; Leadership</h3>
+            <ul class="cred-list">
+              <li class="cred-item">
+                <div class="cred-item-top">
+                  <strong>Creative &amp; Social Media Core Team Member</strong>
+                  <span class="cred-date">Jul 2024 – Jul 2025</span>
+                </div>
+                <p class="cred-org">Google Developer Group on Campus (GDGC), NMIMS Indore</p>
+                <p class="cred-detail">Authored promotional content and supported technical events, workshops, and community engagement.</p>
+              </li>
+              <li class="cred-item">
+                <div class="cred-item-top">
+                  <strong>Winner — Debug Detective Coding Competition</strong>
+                  <span class="cred-date">Sep 2024</span>
+                </div>
+                <p>Turing Club &times; GDGC, NMIMS Indore</p>
+              </li>
+              <li class="cred-item">
+                <div class="cred-item-top">
+                  <strong>Top 5 — HITNEXT Technical Competition</strong>
+                  <span class="cred-date">Sep 2024</span>
+                </div>
+                <p>Turing Club &times; GDGC, NMIMS Indore</p>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FOOTER -->
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-surface reveal">
+          <div class="contact-copy">
+            <span class="eyebrow">05 / Contact</span>
+            <h2 class="section-title">Get in touch.</h2>
+            <p class="contact-sub">
+              Based in Indore, Madhya Pradesh, India. Feel free to reach out for software development, AI, data
+              analytics opportunities, or research collaboration.
+            </p>
+            <div class="contact-primary-actions">
+              <a href="mailto:priyalr0613@gmail.com" class="btn btn-primary">Email Priyal</a>
+              <button type="button" class="btn btn-secondary" id="copy-email"
+                data-email="priyalr0613@gmail.com">
+                Copy Email
+              </button>
+              <a href="Priyal_Rathore_Resume.pdf" class="btn btn-ghost" download="Priyal_Rathore_Resume.pdf">Download Resume</a>
+            </div>
+          </div>
+
+          <dl class="contact-ledger">
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:priyalr0613@gmail.com">priyalr0613@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+919302042918" class="mono">+91 9302042918</a></dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>Indore, Madhya Pradesh, India</dd>
+            </div>
+            <div>
+              <dt>Links</dt>
+              <dd class="contact-social-links">
+                <a href="https://github.com/priyalllll" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span aria-hidden="true">/</span>
+                <a href="https://www.linkedin.com/in/priyal-rathore-11516a295/" target="_blank"
+                  rel="noopener noreferrer">LinkedIn</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
   <footer class="footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-logo">PR<span class="dot">.</span></div>
-        <p>Designed &amp; Developed by Priyal Rathore · © 2026 Priyal Rathore. All Rights Reserved.</p>
-        <a href="#home" class="back-top">↑ Back to top</a>
-      </div>
+    <div class="container footer-inner">
+      <a href="#home" class="footer-brand">PR<span class="nav-dot">.</span></a>
+      <p class="footer-copy">&copy; 2026 Priyal Rathore.</p>
+      <a href="#home" class="footer-top">Back to top &uarr;</a>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="theme.js?v=10"></script>
+  <script src="script.js?v=10"></script>
 </body>
+
 </html>
